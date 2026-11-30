@@ -98,10 +98,11 @@ public class RainManager : MonoBehaviour
 
         float spawnX = Random.Range(spawnLimitXLeft, spawnLimitXRight);
         float spawnY = Random.Range(lowerBoundY, topEdgeY);
-        float spawnZ = characterRig != null ? characterRig.position.z : 0f;
-        Vector3 spawnPos = new Vector3(spawnX, spawnY, spawnZ);
+        //float spawnZ = characterRig != null ? characterRig.position.z : 0f;
+        Vector3 spawnPos = new Vector3(spawnX, spawnY, -477);
 
         GameObject drop = Instantiate(Raindrop, spawnPos, Raindrop.transform.rotation);
+        drop.transform.SetParent(transform);
 
         Rigidbody dropRigidbody = drop.GetComponent<Rigidbody>();
         if (dropRigidbody != null)

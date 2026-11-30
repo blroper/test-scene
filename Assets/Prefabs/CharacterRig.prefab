@@ -207,6 +207,7 @@ MonoBehaviour:
   lowJumpMultiplier: 3
   rememberGroundedFor: 0.1
   isGrounded: 0
+  isOnObstacle: 0
   randomnum: 0
 --- !u!58 &7136673071030054162
 CircleCollider2D:
@@ -242,8 +243,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 1.9315417, y: 0.018398762}
-  m_Radius: 2.6013055
+  m_Offset: {x: 1.9315417, y: 0.34319478}
+  m_Radius: 2.5127258
 --- !u!61 &5165510448220153256
 BoxCollider2D:
   m_ObjectHideFlags: 0

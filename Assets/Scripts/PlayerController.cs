@@ -129,9 +129,19 @@ public class PlayerController : MonoBehaviour
         if (jumpAction.WasPressedThisFrame())
             {jumpQueued = true;
             randomnum = Random.Range(0f, 1f);
-            audiosource.clip = jumpsound;
-            audiosource.PlayDelayed(1.1f);
             }
+        
+        // Look for ground in a small circle at the player's feet
+        isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+
+        if (isGrounded)
+            lastTimeGrounded = Time.time;
+
+        if (isGrounded && isJumping && !jumpAction.WasPressedThisFrame() && !jumpQueued)
+        {
+            audiosource.clip = jumpsound;
+            audiosource.Play();
+        }
 
         UpdateAnimator();
     }
@@ -139,12 +149,6 @@ public class PlayerController : MonoBehaviour
     // FixedUpdate runs at a steady rate, in step with the physics. Use it for moving a Rigidbody.
     void FixedUpdate()
     {
-        // Look for ground in a small circle at the player's feet
-        isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
-
-        if (isGrounded)
-            lastTimeGrounded = Time.time;
-
         // Copy the velocity, change the copy, then apply it at the end
         Vector2 velocity = rb2d.linearVelocity;
 
