@@ -137,12 +137,6 @@ public class PlayerController : MonoBehaviour
         if (isGrounded)
             lastTimeGrounded = Time.time;
 
-        if (isGrounded && isJumping && !jumpAction.WasPressedThisFrame() && !jumpQueued)
-        {
-            audiosource.clip = jumpsound;
-            audiosource.Play();
-        }
-
         UpdateAnimator();
     }
 
@@ -155,8 +149,13 @@ public class PlayerController : MonoBehaviour
         // The player has landed once they're on the ground and no longer moving up.
         // Right after takeoff the circle still touches the ground, but the player is
         // moving up, so this doesn't count as landing.
-        if (isGrounded && velocity.y <= 0)
+        // Play the landing sound once, at the moment the jump ends.
+        if (isGrounded && velocity.y <= 0 && isJumping)
+        {
             isJumping = false;
+            audiosource.clip = jumpsound;
+            audiosource.Play();
+        }
 
         // Run: ease toward top speed, unless the player is in the air without air control
         if (isGrounded || airControl)
